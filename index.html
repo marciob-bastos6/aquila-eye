@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AQUILA EYE — central de vídeo dos gravadores</title>
+<meta name="description" content="AQUILA EYE: ao vivo, gravações, eventos e saúde de todos os gravadores Intelbras da empresa em um só lugar. Baixe o programa para Windows e Linux.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<style>
+  :root {
+    --bg: #07061a; --bg2: #120a33; --s1: rgba(255,255,255,.04); --s2: rgba(255,255,255,.07);
+    --borda: rgba(167,139,250,.18); --borda2: rgba(167,139,250,.36);
+    --txt: #ece9ff; --txt2: #c9c4ee; --mut: #9b94d1;
+    --violet: #a78bfa; --magenta: #e879f9; --cyan: #22d3ee; --ok: #34d399; --warn: #fbbf24;
+    --grad: linear-gradient(135deg, #7c3aed 0%, #c026d3 55%, #ec4899 100%);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font: 16px/1.6 Inter, "Segoe UI", system-ui, -apple-system, sans-serif; color: var(--txt);
+    background: radial-gradient(1200px 700px at 15% -10%, #2a1170 0%, transparent 60%),
+                radial-gradient(900px 600px at 100% 10%, #4a0e5c 0%, transparent 55%), var(--bg); min-height: 100vh; }
+  a { color: var(--violet); }
+  .cx { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+  header.topo { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+  .marca { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: .02em; font-size: 18px; color: var(--txt); text-decoration: none; }
+  .marca img { width: 40px; height: 40px; border-radius: 10px; }
+  nav a { color: var(--txt2); text-decoration: none; margin-left: 22px; font-size: 15px; }
+  nav a:hover { color: var(--txt); }
+
+  .hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; padding: 48px 0 64px; }
+  .selo { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--borda2);
+    background: var(--s1); color: var(--txt2); font-size: 13px; }
+  .selo i { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px rgba(52,211,153,.18); }
+  h1 { font-size: clamp(36px, 5vw, 58px); line-height: 1.05; margin: 18px 0 16px; letter-spacing: -.02em; }
+  h1 span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { font-size: 19px; color: var(--txt2); max-width: 560px; margin: 0 0 28px; }
+  .botoes { display: flex; flex-wrap: wrap; gap: 12px; }
+  .bt { display: inline-flex; align-items: center; gap: 10px; padding: 14px 20px; border-radius: 12px; font-weight: 700; font-size: 16px;
+    text-decoration: none; border: 1px solid var(--borda2); color: var(--txt); background: var(--s2); transition: transform .15s ease, box-shadow .15s ease; }
+  .bt:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(124,58,237,.35); }
+  .bt.pri { background: var(--grad); border-color: transparent; }
+  .bt small { display: block; font-weight: 500; font-size: 12px; opacity: .85; }
+  .bt svg { width: 22px; height: 22px; flex: none; }
+  .nota { margin-top: 14px; font-size: 14px; color: var(--mut); }
+  .nota b { color: var(--txt2); }
+  .moldura { border-radius: 16px; border: 1px solid var(--borda2); overflow: hidden; background: var(--bg2);
+    box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.03) inset; }
+  .moldura img { display: block; width: 100%; height: auto; }
+
+  section { padding: 56px 0; }
+  h2 { font-size: 32px; margin: 0 0 10px; letter-spacing: -.01em; }
+  .sub { color: var(--txt2); margin: 0 0 32px; max-width: 760px; }
+  .grade { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+  .card { padding: 22px; border-radius: 14px; border: 1px solid var(--borda); background: var(--s1); }
+  .card .ic { width: 42px; height: 42px; border-radius: 11px; display: grid; place-items: center; margin-bottom: 12px; background: var(--s2); border: 1px solid var(--borda2); }
+  .card .ic svg { width: 22px; height: 22px; stroke: var(--violet); }
+  .card h3 { margin: 0 0 6px; font-size: 18px; }
+  .card p { margin: 0; color: var(--txt2); font-size: 15px; }
+
+  .telas { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px; }
+  .telas figure { margin: 0; }
+  .telas figcaption { margin-top: 10px; color: var(--txt2); font-size: 14px; }
+
+  .baixar { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .so { padding: 26px; border-radius: 16px; border: 1px solid var(--borda2); background: linear-gradient(180deg, rgba(124,58,237,.12), rgba(255,255,255,.02)); }
+  .so h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; font-size: 22px; }
+  .so h3 svg { width: 26px; height: 26px; }
+  .so .meta { color: var(--mut); font-size: 14px; margin-bottom: 16px; }
+  .so ol { margin: 16px 0 0; padding-left: 20px; color: var(--txt2); font-size: 15px; }
+  .so ol li { margin: 4px 0; }
+  code { font: 13px/1.5 ui-monospace, "Cascadia Code", Menlo, monospace; background: rgba(0,0,0,.35); border: 1px solid var(--borda); padding: 2px 6px; border-radius: 6px; color: var(--txt); }
+  .hash { display: block; margin-top: 14px; font-size: 12px; color: var(--mut); word-break: break-all; }
+  .hash code { font-size: 11.5px; }
+
+  .novidades { padding: 22px 26px; border-radius: 14px; border: 1px solid var(--borda); background: var(--s1); }
+  .novidades ul { margin: 8px 0 0; padding-left: 20px; color: var(--txt2); }
+  .novidades li { margin: 6px 0; }
+  .novidades li b { color: var(--txt); }
+
+  .req { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+  footer { padding: 40px 0 56px; border-top: 1px solid var(--borda); margin-top: 40px; color: var(--mut); font-size: 14px; }
+  footer .cx { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; }
+  footer b { color: var(--txt2); }
+
+  @media (max-width: 920px) {
+    .hero, .baixar, .telas { grid-template-columns: 1fr; }
+    .grade, .req { grid-template-columns: 1fr 1fr; }
+    nav { display: none; }
+  }
+  @media (max-width: 600px) { .grade, .req { grid-template-columns: 1fr; } h2 { font-size: 26px; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .bt { transition: none; } }
+</style>
+</head>
+<body>
+<div class="cx">
+  <header class="topo">
+    <a class="marca" href="#"><img src="img/icone.png" alt="">AQUILA EYE</a>
+    <nav><a href="#recursos">Recursos</a><a href="#telas">Telas</a><a href="#baixar">Baixar</a><a href="#novidades">Novidades</a></nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <span class="selo"><i></i>Versão 0.7.9 · 23/12/2026</span>
+      <h1>Todos os gravadores da empresa <span>em um só lugar</span></h1>
+      <p class="lead">O AQUILA EYE reúne as câmeras de todos os gravadores Intelbras: ao vivo, gravações, eventos e a saúde de cada equipamento,
+        com controle de acesso por pessoa e registro de tudo o que é feito.</p>
+      <div class="botoes">
+        <a class="bt pri" href="https://github.com/marciob-bastos6/aquila-eye/releases/latest/download/AQUILA-EYE-Windows.exe">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.1 10.4 4v7.2H3V5.1Zm0 13.8 7.4 1.1v-7.1H3v6Zm8.3 1.2L21 21.5v-8.6h-9.7v7.2Zm0-16.2v7.3H21V2.5l-9.7 1.4Z"/></svg>
+          <span>Baixar para Windows<small>Windows 10 e 11 · 121 MB</small></span></a>
+        <a class="bt" href="https://github.com/marciob-bastos6/aquila-eye/releases/latest/download/AQUILA-EYE-Linux.deb">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-2.2 0-3.6 1.9-3.6 4.6 0 1.4.4 2.4.4 3.3 0 1.2-1.8 2.9-2.7 4.8-.6 1.4-.9 2.7-.6 3.8-.9.4-1.8.9-1.8 1.6 0 .9 1.5 1.2 3.2 1.6 1.2.3 2.3.9 3.1.9.9 0 1.4-.6 1.9-.6.6 0 1 .6 2 .6.8 0 1.9-.6 3.1-.9 1.7-.4 3.2-.7 3.2-1.6 0-.7-.9-1.2-1.8-1.6.3-1.1 0-2.4-.6-3.8-.9-1.9-2.7-3.6-2.7-4.8 0-.9.4-1.9.4-3.3C15.6 3.9 14.2 2 12 2Z"/></svg>
+          <span>Baixar para Linux<small>Ubuntu e Debian (.deb) · 102 MB</small></span></a>
+        <a class="bt" href="https://github.com/marciob-bastos6/aquila-eye/releases/download/rondas/AQUILA-EYE-Rondas.apk">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48 19.44 6.3a.5.5 0 0 0-.87-.5l-1.86 3.22A11.4 11.4 0 0 0 12 8c-1.7 0-3.3.37-4.71 1.02L5.43 5.8a.5.5 0 0 0-.87.5L6.4 9.48A10.7 10.7 0 0 0 1 18h22a10.7 10.7 0 0 0-5.4-8.52ZM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Z"/></svg>
+          <span>App mobile<small>Android · 83 MB</small></span></a>
+      </div>
+      <p class="nota">O programa <b>já vem configurado para o servidor da empresa</b> e abre direto na tela de entrada. Funciona dentro da rede da empresa,
+        com o seu usuário e senha. As próximas versões chegam sozinhas.</p>
+    </div>
+    <div class="moldura"><img src="img/painel.webp" alt="Painel do AQUILA EYE: gravadores, câmeras, discos, alertas e a saúde do servidor" width="1600" height="1000"></div>
+  </div>
+</div>
+
+<section id="recursos"><div class="cx">
+  <h2>O que o AQUILA EYE faz</h2>
+  <p class="sub">Um sistema próprio, feito para a rotina da empresa, que substitui os programas do fabricante dos gravadores.</p>
+  <div class="grade">
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m22 8-6 4 6 4V8Z"/></svg></div>
+      <h3>Ao vivo</h3><p>Mosaicos de até 36 câmeras, de vários gravadores ao mesmo tempo, mosaicos salvos por pessoa e controle das câmeras speed dome pelo joystick na tela.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4V8Z"/></svg></div>
+      <h3>Gravações</h3><p>Busca no HD dos gravadores por câmera e por dia, linha do tempo com os eventos, várias velocidades e várias câmeras sincronizadas.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></div>
+      <h3>Exportação com prova</h3><p>Trechos exportados no arquivo original do gravador, com código de verificação (SHA-256) e comprovante, para uso como evidência.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4m0 4h.01"/></svg></div>
+      <h3>Eventos e alertas</h3><p>Movimento, câmera sem vídeo, falha de HD, gravador fora do ar e relógio errado aparecem na hora, com a explicação do que fazer.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>
+      <h3>Saúde em tempo real</h3><p>HDs, processador e memória de cada gravador e do servidor, com histórico e gráficos, para agir antes de perder gravação.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+      <h3>Acesso controlado</h3><p>Perfis com as funções e as câmeras de cada pessoa, verificação em duas etapas para administradores e registro de quem viu e fez o quê.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+      <h3>App mobile: rondas</h3><p>Os vigilantes marcam cada ponto da ronda pelo celular: leitura do QR do ponto e selfie na hora. Funciona sem sinal e envia quando houver Wi-Fi.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+      <h3>Rondas comprovadas</h3><p>Horários com tolerância, ordem dos pontos, alerta de ronda atrasada ou incompleta e, em cada ponto, o atalho para ver a câmera naquele minuto.</p></div>
+  </div>
+</div></section>
+
+<section id="telas"><div class="cx">
+  <h2>Telas</h2>
+  <p class="sub">Imagens com dados de exemplo.</p>
+  <div class="telas">
+    <figure><div class="moldura"><img src="img/gravacoes.webp" alt="Tela de gravações com calendário, câmeras e linha do tempo" loading="lazy" width="1600" height="1000"></div>
+      <figcaption>Gravações: calendário, câmeras e linha do tempo com os eventos.</figcaption></figure>
+    <figure><div class="moldura"><img src="img/eventos.webp" alt="Tela de eventos e alertas" loading="lazy" width="1600" height="1000"></div>
+      <figcaption>Eventos: o que está acontecendo agora e o histórico, com filtros.</figcaption></figure>
+    <figure><div class="moldura"><img src="img/perfis.webp" alt="Tela de perfis de acesso" loading="lazy" width="1600" height="1000"></div>
+      <figcaption>Perfis de acesso: o que cada pessoa vê e pode fazer.</figcaption></figure>
+    <figure><div class="moldura"><img src="img/painel.webp" alt="Painel com a saúde do servidor" loading="lazy" width="1600" height="1000"></div>
+      <figcaption>Painel: gravadores, câmeras, discos, alertas e a saúde do servidor.</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="baixar"><div class="cx">
+  <h2>Baixar o programa</h2>
+  <p class="sub">Versão 0.7.9, de 23/12/2026. O programa já vem com o endereço do servidor da empresa e se atualiza sozinho.
+    Também dá para usar pelo navegador, dentro da rede da empresa, sem instalar nada.</p>
+  <div class="baixar">
+    <div class="so">
+      <h3><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.1 10.4 4v7.2H3V5.1Zm0 13.8 7.4 1.1v-7.1H3v6Zm8.3 1.2L21 21.5v-8.6h-9.7v7.2Zm0-16.2v7.3H21V2.5l-9.7 1.4Z"/></svg>Windows</h3>
+      <div class="meta">Windows 10 e 11, 64 bits · 121 MB</div>
+      <a class="bt pri" href="https://github.com/marciob-bastos6/aquila-eye/releases/latest/download/AQUILA-EYE-Windows.exe">Baixar para Windows</a>
+      <ol>
+        <li>Abra o arquivo baixado.</li>
+        <li>Se o Windows mostrar "O Windows protegeu o computador", clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>.</li>
+        <li>A instalação é só para a sua conta. No fim, o Windows pede que um <b>administrador</b> do computador autorize a saída do programa no firewall (porta 8180). Se ninguém autorizar, o programa fica instalado do mesmo jeito.</li>
+        <li>O AQUILA EYE abre na tela de entrada: use o seu usuário e senha.</li>
+      </ol>
+    </div>
+    <div class="so">
+      <h3><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-2.2 0-3.6 1.9-3.6 4.6 0 1.4.4 2.4.4 3.3 0 1.2-1.8 2.9-2.7 4.8-.6 1.4-.9 2.7-.6 3.8-.9.4-1.8.9-1.8 1.6 0 .9 1.5 1.2 3.2 1.6 1.2.3 2.3.9 3.1.9.9 0 1.4-.6 1.9-.6.6 0 1 .6 2 .6.8 0 1.9-.6 3.1-.9 1.7-.4 3.2-.7 3.2-1.6 0-.7-.9-1.2-1.8-1.6.3-1.1 0-2.4-.6-3.8-.9-1.9-2.7-3.6-2.7-4.8 0-.9.4-1.9.4-3.3C15.6 3.9 14.2 2 12 2Z"/></svg>Linux</h3>
+      <div class="meta">Ubuntu, Debian e derivados, 64 bits (.deb) · 102 MB</div>
+      <a class="bt pri" href="https://github.com/marciob-bastos6/aquila-eye/releases/latest/download/AQUILA-EYE-Linux.deb">Baixar para Linux</a>
+      <ol>
+        <li>Instale pelo terminal, na pasta do arquivo: <code>sudo apt install ./AQUILA-EYE-Linux.deb</code></li>
+        <li>Ou dê dois cliques no arquivo e use a central de programas.</li>
+        <li>Abra "AQUILA EYE" no menu de aplicativos e entre com o seu usuário e senha.</li>
+      </ol>
+    </div>
+    <div class="so">
+      <h3><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48 19.44 6.3a.5.5 0 0 0-.87-.5l-1.86 3.22A11.4 11.4 0 0 0 12 8c-1.7 0-3.3.37-4.71 1.02L5.43 5.8a.5.5 0 0 0-.87.5L6.4 9.48A10.7 10.7 0 0 0 1 18h22a10.7 10.7 0 0 0-5.4-8.52ZM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Z"/></svg>App mobile AQUILA EYE</h3>
+      <div class="meta">Android 7 ou mais novo · versão 0.2.0 · 83 MB</div>
+      <a class="bt pri" href="https://github.com/marciob-bastos6/aquila-eye/releases/download/rondas/AQUILA-EYE-Rondas.apk">Baixar o app (Android)</a>
+      <ol>
+        <li>Abra o arquivo baixado no celular e permita <b>instalar apps desta fonte</b> quando o Android pedir.</li>
+        <li>Entre com o seu usuário e senha. No primeiro acesso, o supervisor aprova o celular no AQUILA EYE.</li>
+        <li>Use dentro do Wi-Fi da empresa. As próximas versões chegam sozinhas.</li>
+      </ol>
+    </div>
+  </div>
+</div></section>
+
+<section id="novidades"><div class="cx">
+  <h2>Novidades da versão 0.7.9</h2>
+  <div class="novidades"><h3>Novo</h3>
+<ul><li><b>Abas na ordem que você quiser:</b> arraste uma aba para a esquerda ou para a direita. Pelo teclado, com a aba selecionada, use Ctrl+Shift+PageUp e Ctrl+Shift+PageDown.</li><li><b>Aba em janela própria:</b> arraste uma aba para fora da barra (para baixo) e solte, ou use o botão direito → &quot;Abrir em nova janela&quot;. A tela abre numa janela independente, com as próprias abas, e a janela principal continua como estava.</li><li><b>Relógio dos gravadores sempre certo:</b> o AQUILA EYE confere o relógio de cada gravador a cada 10 minutos e acerta sozinho quando a diferença passa de 2 segundos.</li></ul>
+<h3>Melhorado</h3>
+<ul><li><b>Saúde do servidor no Painel:</b> agora atualiza a cada segundo, com o gráfico deslizando continuamente.</li></ul></div>
+</div></section>
+
+<section><div class="cx">
+  <h2>Antes de instalar</h2>
+  <div class="req">
+    <div class="card"><h3>Rede da empresa</h3><p>O programa conversa com o servidor do AQUILA EYE, que só é alcançável de dentro da rede da empresa.</p></div>
+    <div class="card"><h3>Usuário e senha</h3><p>Peça o seu acesso ao responsável pelo sistema. O que cada pessoa vê depende do perfil dela.</p></div>
+    <div class="card"><h3>Atualizações</h3><p>Ao abrir, o programa confere se há versão nova e se atualiza sozinho, com o arquivo verificado.</p></div>
+  </div>
+</div></section>
+
+<footer><div class="cx">
+  <span>AQUILA EYE · Created by <b>Marcio Bastos</b></span>
+  <span><b>MARCIO SCHUENK BASTOS LIMA</b> · página atualizada em 23/12/2026 22:54</span>
+</div></footer>
+</body>
+</html>
